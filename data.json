@@ -1,0 +1,77 @@
+{
+  "meta": {
+    "updated": "07:40",
+    "mode": "mock",
+    "language": "zh-HK"
+  },
+  "weather": {
+    "range": "24–28°C",
+    "condition": "有雨",
+    "suggestion": "短袖｜薄外套｜帶遮",
+    "warning": "早上濕度高，預留步行時間"
+  },
+  "transport": [
+    {
+      "operator": "九巴",
+      "route": "934",
+      "from": "灣景花園總站",
+      "to": "菲林明道",
+      "eta": [
+        "4 min",
+        "13 min"
+      ]
+    },
+    {
+      "operator": "九巴",
+      "route": "34M",
+      "from": "灣景花園總站",
+      "to": "荃灣站",
+      "eta": [
+        "6 min",
+        "15 min"
+      ]
+    },
+    {
+      "operator": "九巴",
+      "route": "234X",
+      "from": "灣景花園總站",
+      "to": "尖沙咀東",
+      "eta": [
+        "9 min",
+        "18 min"
+      ]
+    },
+    {
+      "operator": "城巴",
+      "route": "930X",
+      "from": "荃灣愉景新城總站",
+      "to": "銅鑼灣",
+      "eta": [
+        "11 min",
+        "23 min"
+      ]
+    }
+  ],
+  "calendar": [
+    {
+      "time": "09:30",
+      "title": "Client meeting"
+    },
+    {
+      "time": "13:00",
+      "title": "Lunch"
+    },
+    {
+      "time": "18:30",
+      "title": "Dinner"
+    }
+  ],
+  "flight": {
+    "enabled": true,
+    "scope": "this_week",
+    "flightNo": "CX500",
+    "route": "HKG → NRT",
+    "departure": "15:10",
+    "leaveHome": "12:15"
+  }
+}

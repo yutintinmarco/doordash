@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#f6f4ef" />
+  <title>門口 Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="dashboard">
+    <section class="hero">
+      <div>
+        <div id="time" class="time">07:42</div>
+        <div id="date" class="date">Tue, 10 Jul</div>
+      </div>
+
+      <div class="weather">
+        <div class="weather-icon" aria-hidden="true">
+          <div class="cloud"></div>
+          <span></span><span></span><span></span>
+        </div>
+        <div>
+          <div id="weather-main" class="weather-main">24–28°C 有雨</div>
+          <div id="weather-suggestion" class="weather-suggestion">短袖｜薄外套｜帶遮</div>
+          <div id="weather-warning" class="weather-warning">早上濕度高，預留步行時間</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card transport-card">
+        <div class="card-title">
+          <span class="icon">▣</span>
+          <span>交通</span>
+        </div>
+
+        <div class="transport-head">
+          <span>路線</span>
+          <span>方向</span>
+          <span>下班車</span>
+          <span>再下一班</span>
+        </div>
+
+        <div id="transport-list" class="transport-list"></div>
+
+        <div class="source">資料來源：九巴 / 城巴 ETA</div>
+      </article>
+
+      <div class="right-column">
+        <article class="card schedule-card">
+          <div class="card-title">
+            <span class="icon">□</span>
+            <span>今日行程</span>
+          </div>
+          <div id="calendar-list" class="calendar-list"></div>
+        </article>
+
+        <article id="flight-card" class="card flight-card">
+          <div class="flight-bg">✈</div>
+          <div class="card-title">
+            <span class="icon">✈</span>
+            <span>航班</span>
+          </div>
+          <div class="flight-main">
+            <span id="flight-no">CX500</span>
+            <span id="flight-route">HKG → NRT</span>
+          </div>
+          <div class="flight-detail">
+            <div>
+              <div class="label">起飛</div>
+              <div id="flight-departure" class="big-value">15:10</div>
+            </div>
+            <div class="divider"></div>
+            <div>
+              <div class="label">建議出門</div>
+              <div id="leave-home" class="big-value">12:15</div>
+            </div>
+          </div>
+          <div class="flight-scope">顯示範圍：該星期</div>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <span class="refresh-dot">◷</span>
+      <span id="updated">Updated 07:40</span>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
