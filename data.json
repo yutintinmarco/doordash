@@ -5,10 +5,38 @@
     "language": "zh-HK"
   },
   "weather": {
-    "range": "24–28°C",
+    "current": "26°C",
+    "high": "28°",
+    "low": "24°",
     "condition": "有雨",
     "suggestion": "短袖｜薄外套｜帶遮",
-    "warning": "早上濕度高，預留步行時間"
+    "warning": "早上驟雨，預留步行時間",
+    "forecast": [
+      {
+        "day": "今日",
+        "icon": "rain",
+        "high": "28°",
+        "low": "24°"
+      },
+      {
+        "day": "星期日",
+        "icon": "cloud",
+        "high": "29°",
+        "low": "25°"
+      },
+      {
+        "day": "星期一",
+        "icon": "sun",
+        "high": "31°",
+        "low": "26°"
+      },
+      {
+        "day": "星期二",
+        "icon": "storm",
+        "high": "29°",
+        "low": "25°"
+      }
+    ]
   },
   "transport": [
     {
@@ -55,15 +83,18 @@
   "calendar": [
     {
       "time": "09:30",
-      "title": "Client meeting"
+      "title": "Client meeting",
+      "tag": "工作"
     },
     {
       "time": "13:00",
-      "title": "Lunch"
+      "title": "Lunch",
+      "tag": "私人"
     },
     {
       "time": "18:30",
-      "title": "Dinner"
+      "title": "Dinner",
+      "tag": "私人"
     }
   ],
   "flight": {
