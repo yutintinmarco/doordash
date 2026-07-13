@@ -1,16 +1,15 @@
 {
   "meta": {
-    "updated": "07:40",
-    "mode": "mock",
-    "language": "zh-HK"
+    "updated": "07:40"
   },
   "weather": {
-    "current": "26°C",
+    "current": "26°",
     "high": "28°",
     "low": "24°",
-    "condition": "有雨",
+    "condition": "有驟雨",
     "suggestion": "短袖｜薄外套｜帶遮",
-    "warning": "早上驟雨，預留步行時間",
+    "warning": "早上有驟雨，預留步行時間",
+    "icon": "rain",
     "forecast": [
       {
         "day": "今日",
@@ -84,25 +83,38 @@
     {
       "time": "09:30",
       "title": "Client meeting",
-      "tag": "工作"
+      "person": "Marco",
+      "color": "blue"
     },
     {
       "time": "13:00",
       "title": "Lunch",
-      "tag": "私人"
+      "person": "家庭",
+      "color": "orange"
     },
     {
       "time": "18:30",
       "title": "Dinner",
-      "tag": "私人"
+      "person": "家庭",
+      "color": "purple"
     }
   ],
   "flight": {
     "enabled": true,
-    "scope": "this_week",
+    "person": "Marco",
     "flightNo": "CX500",
     "route": "HKG → NRT",
     "departure": "15:10",
     "leaveHome": "12:15"
+  },
+  "departure": {
+    "leaveBy": "08:25",
+    "nextEvent": "09:30 Client meeting",
+    "take": [
+      "雨傘",
+      "薄外套",
+      "文件"
+    ],
+    "note": "934 約 4 分鐘到站"
   }
 }

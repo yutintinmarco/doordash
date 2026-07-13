@@ -1,1 +1,156 @@
-<!doctype html><html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#eef3fb"><title>門口 Dashboard</title><link rel="stylesheet" href="style.css"></head><body><main class="dashboard"><section class="topbar"><div class="clock-wrap"><div id="time" class="time">07:42</div><div id="date" class="date">Tue, 10 Jul</div></div><div class="weather-summary"><div id="weather-icon-current" class="weather-glyph rain" aria-hidden="true"></div><div class="weather-copy"><div class="weather-line"><span id="weather-current" class="weather-current">26°C</span><span id="weather-range" class="weather-range">H:28° L:24°</span><span id="weather-condition" class="weather-condition">有雨</span></div><div id="weather-suggestion" class="weather-suggestion">短袖｜薄外套｜帶遮</div><div id="weather-warning" class="weather-warning">早上驟雨，預留步行時間</div></div></div></section><section class="forecast-strip" id="forecast-strip"></section><section class="content-grid"><article class="glass-card transport-card"><div class="card-heading"><div class="heading-icon transport-icon">▣</div><div><div class="eyebrow">COMMUTE</div><h2>交通</h2></div></div><div class="transport-head"><span>路線</span><span>方向</span><span>下班車</span><span>再下一班</span></div><div id="transport-list" class="transport-list"></div><div class="source">資料來源：九巴 / 城巴 ETA</div></article><div class="right-column"><article class="glass-card schedule-card"><div class="card-heading"><div class="heading-icon calendar-icon">□</div><div><div class="eyebrow">TODAY</div><h2>今日行程</h2></div></div><div id="calendar-list" class="calendar-list"></div></article><article id="flight-card" class="glass-card flight-card"><div class="flight-orb"></div><div class="card-heading"><div class="heading-icon flight-icon">✈</div><div><div class="eyebrow">THIS WEEK</div><h2>航班</h2></div></div><div class="flight-main"><span id="flight-no">CX500</span><span id="flight-route">HKG → NRT</span></div><div class="flight-detail"><div><div class="label">起飛</div><div id="flight-departure" class="big-value">15:10</div></div><div class="divider"></div><div><div class="label">建議出門</div><div id="leave-home" class="big-value">12:15</div></div></div></article></div></section><footer><span class="refresh-dot">◷</span><span id="updated">Updated 07:40</span></footer></main><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0a0c10">
+<title>Apple StandBy for Hong Kong</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <section id="photoMode" class="mode active photo-mode">
+    <div id="photoA" class="photo-layer active"></div>
+    <div id="photoB" class="photo-layer"></div>
+    <div id="photoEmpty" class="photo-empty">
+      <div class="empty-icon">▧</div>
+      <div class="empty-title">加入「門口相架」相片</div>
+      <div class="empty-copy">點右下角設定，再從 Photos 選相</div>
+    </div>
+    <div class="photo-shade"></div>
+    <div class="photo-clock">
+      <div id="photoTime" class="photo-time">07:42</div>
+      <div id="photoDate" class="photo-date">Tue, 10 Jul</div>
+    </div>
+    <div class="photo-weather">
+      <div id="photoWeatherIcon" class="weather-icon rain"></div>
+      <div>
+        <div id="photoTemp" class="photo-temp">26°</div>
+        <div id="photoCondition" class="photo-condition">有驟雨</div>
+      </div>
+    </div>
+    <div class="photo-bus">
+      <div class="small-label">下一班</div>
+      <div><span id="photoRoute">934</span><strong id="photoEta">4 min</strong></div>
+    </div>
+    <button id="photoSettings" class="round-button dark" type="button">⚙</button>
+    <div class="tap-hint">點一下查看 Dashboard</div>
+  </section>
+
+  <section id="dashboardMode" class="mode dashboard-mode">
+    <header class="dash-header">
+      <div>
+        <div id="dashTime" class="dash-time">07:42</div>
+        <div id="dashDate" class="dash-date">Tue, 10 Jul</div>
+      </div>
+      <div class="weather-card glass">
+        <div id="dashWeatherIcon" class="weather-icon rain large"></div>
+        <div>
+          <div class="weather-line">
+            <span id="weatherCurrent" class="current-temp">26°</span>
+            <span id="weatherRange">H:28° L:24°</span>
+            <span id="weatherCondition">有驟雨</span>
+          </div>
+          <div id="weatherSuggestion" class="suggestion">短袖｜薄外套｜帶遮</div>
+          <div id="weatherWarning" class="warning">早上有驟雨，預留步行時間</div>
+        </div>
+      </div>
+      <button id="backToPhotos" class="round-button light" type="button">▧</button>
+    </header>
+
+    <div id="forecast" class="forecast"></div>
+
+    <main class="dash-grid">
+      <article class="panel glass">
+        <div class="panel-title"><span class="title-icon bus">▣</span><div><small>COMMUTE</small><h2>交通</h2></div></div>
+        <div class="transport-head"><span>路線</span><span>方向</span><span>下班車</span><span>再下一班</span></div>
+        <div id="transportList"></div>
+        <div id="busUpdated" class="updated">Bus updated 07:40</div>
+      </article>
+
+      <div class="right-stack">
+        <article class="panel glass">
+          <div class="panel-title"><span class="title-icon calendar">□</span><div><small>TODAY</small><h2>今日行程</h2></div></div>
+          <div id="calendarList" class="calendar-list"></div>
+          <div id="calendarUpdated" class="updated">Calendar updated 07:40</div>
+        </article>
+
+        <article class="panel glass dynamic-panel">
+          <div id="flightView">
+            <div class="panel-title"><span class="title-icon flight">✈</span><div><small>THIS WEEK</small><h2>航班</h2></div></div>
+            <div class="flight-main"><span id="flightPerson" class="person-pill blue">Marco</span><strong id="flightNo">CX500</strong><span id="flightRoute">HKG → NRT</span></div>
+            <div class="detail-grid">
+              <div><span class="small-label">起飛</span><div id="flightDeparture" class="big-value">15:10</div></div>
+              <div class="divider"></div>
+              <div><span class="small-label">建議出門</span><div id="flightLeave" class="big-value">12:15</div></div>
+            </div>
+          </div>
+          <div id="departureView" class="hidden">
+            <div class="panel-title"><span class="title-icon departure">↗</span><div><small>LEAVE HOME</small><h2>出門提醒</h2></div></div>
+            <div class="small-label depart-label">建議出門</div>
+            <div id="departureTime" class="departure-time">08:25</div>
+            <div id="departureEvent" class="departure-event">09:30 Client meeting</div>
+            <div id="departureItems" class="departure-items"></div>
+            <div id="departureNote" class="departure-note">934 約 4 分鐘到站</div>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer><span>Apple StandBy for Hong Kong</span><span id="dashUpdated">Updated 07:40</span></footer>
+  </section>
+
+  <section id="nightMode" class="mode night-mode">
+    <div id="nightTime" class="night-time">01:28</div>
+    <div id="nightDate" class="night-date">Wednesday</div>
+    <button id="nightSettings" class="round-button night-button" type="button">⚙</button>
+  </section>
+
+  <div id="settingsSheet" class="settings-sheet">
+    <div class="settings-backdrop" data-close></div>
+    <div class="settings-card">
+      <div class="handle"></div>
+      <div class="settings-header"><div><small>LOCAL SETTINGS</small><h2>StandBy 設定</h2></div><button id="closeSettings">×</button></div>
+
+      <section class="setting-section">
+        <h3>電子相架</h3>
+        <p>從 Photos 入面打開「門口相架」album，再選擇要輪播嘅相。相片只會儲存在呢部 iPad。</p>
+        <label class="primary">選擇相片<input id="photoInput" type="file" accept="image/*" multiple hidden></label>
+        <button id="clearPhotos" class="secondary">清除相片</button>
+        <div id="photoCount" class="note">尚未匯入相片</div>
+      </section>
+
+      <section class="setting-section">
+        <h3>模式時間</h3>
+        <div class="time-grid">
+          <label><span>平日 Dashboard 開始</span><input id="dashboardStart" type="time" value="06:30"></label>
+          <label><span>平日 Dashboard 結束</span><input id="dashboardEnd" type="time" value="09:30"></label>
+          <label><span>夜間模式開始</span><input id="nightStart" type="time" value="23:30"></label>
+          <label><span>夜間模式結束</span><input id="nightEnd" type="time" value="06:00"></label>
+        </div>
+      </section>
+
+      <section class="setting-section">
+        <h3>手動模式</h3>
+        <div class="mode-buttons">
+          <button data-mode="photo">電子相架</button>
+          <button data-mode="dashboard">Dashboard</button>
+          <button data-mode="night">夜間</button>
+          <button id="autoMode">回復自動</button>
+        </div>
+      </section>
+
+      <section class="setting-section">
+        <h3>Calendar Bridge</h3>
+        <p>完成 Cloudflare Worker 後，將網址貼喺呢度。設定只會儲存在呢部 iPad。</p>
+        <input id="calendarEndpoint" class="url-input" type="url" placeholder="https://your-worker.workers.dev">
+        <button id="saveSettings" class="primary full">儲存設定</button>
+      </section>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

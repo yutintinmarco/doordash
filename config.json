@@ -1,0 +1,8 @@
+{
+  "calendarApiUrl": "",
+  "refresh": {
+    "calendarSeconds": 300,
+    "weatherSeconds": 900,
+    "busSeconds": 30
+  }
+}
