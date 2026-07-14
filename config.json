@@ -1,5 +1,7 @@
 {
   "calendarApiUrl": "",
+  "weatherApiUrl": "",
+  "busApiUrl": "",
   "refresh": {
     "calendarSeconds": 300,
     "weatherSeconds": 900,

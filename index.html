@@ -1,156 +1,259 @@
 <!doctype html>
 <html lang="zh-HK">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0a0c10">
-<title>Apple StandBy for Hong Kong</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0b0d12">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/app-icon-180.png">
+  <link rel="icon" href="assets/app-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=4.0.0">
+  <title>StandBy Hong Kong</title>
 </head>
 <body>
-<div id="app">
-  <section id="photoMode" class="mode active photo-mode">
-    <div id="photoA" class="photo-layer active"></div>
-    <div id="photoB" class="photo-layer"></div>
-    <div id="photoEmpty" class="photo-empty">
-      <div class="empty-icon">▧</div>
-      <div class="empty-title">加入「門口相架」相片</div>
-      <div class="empty-copy">點右下角設定，再從 Photos 選相</div>
-    </div>
-    <div class="photo-shade"></div>
-    <div class="photo-clock">
-      <div id="photoTime" class="photo-time">07:42</div>
-      <div id="photoDate" class="photo-date">Tue, 10 Jul</div>
-    </div>
-    <div class="photo-weather">
-      <div id="photoWeatherIcon" class="weather-icon rain"></div>
-      <div>
-        <div id="photoTemp" class="photo-temp">26°</div>
-        <div id="photoCondition" class="photo-condition">有驟雨</div>
+  <div id="app" class="app-shell">
+    <section id="photoMode" class="mode photo-mode active" aria-label="電子相架">
+      <div class="photo-stage" aria-hidden="true">
+        <div id="photoA" class="photo-layer active"></div>
+        <div id="photoB" class="photo-layer"></div>
       </div>
-    </div>
-    <div class="photo-bus">
-      <div class="small-label">下一班</div>
-      <div><span id="photoRoute">934</span><strong id="photoEta">4 min</strong></div>
-    </div>
-    <button id="photoSettings" class="round-button dark" type="button">⚙</button>
-    <div class="tap-hint">點一下查看 Dashboard</div>
-  </section>
+      <div class="photo-overlay"></div>
 
-  <section id="dashboardMode" class="mode dashboard-mode">
-    <header class="dash-header">
-      <div>
-        <div id="dashTime" class="dash-time">07:42</div>
-        <div id="dashDate" class="dash-date">Tue, 10 Jul</div>
+      <div id="photoEmpty" class="empty-state">
+        <div class="empty-glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"></rect><circle cx="9" cy="10" r="1.5"></circle><path d="M5.5 17l4.2-4.2 3.1 3.1 2.1-2.1 3.6 3.2"></path></svg>
+        </div>
+        <h1>建立門口相架</h1>
+        <p>從 Photos 選擇相片。相片只會留喺呢部 iPad。</p>
+        <button id="choosePhotosEmpty" class="ios-button primary" type="button">選擇相片</button>
       </div>
-      <div class="weather-card glass">
-        <div id="dashWeatherIcon" class="weather-icon rain large"></div>
+
+      <div class="ambient ambient-clock">
+        <div id="photoTime" class="ambient-time">00:17</div>
+        <div id="photoDate" class="ambient-date">Tue, 14 Jul</div>
+      </div>
+
+      <div class="ambient ambient-weather">
+        <div id="photoWeatherIcon" class="weather-glyph rain" aria-hidden="true"></div>
         <div>
-          <div class="weather-line">
-            <span id="weatherCurrent" class="current-temp">26°</span>
-            <span id="weatherRange">H:28° L:24°</span>
-            <span id="weatherCondition">有驟雨</span>
-          </div>
-          <div id="weatherSuggestion" class="suggestion">短袖｜薄外套｜帶遮</div>
-          <div id="weatherWarning" class="warning">早上有驟雨，預留步行時間</div>
+          <div id="photoTemp" class="ambient-temp">26°</div>
+          <div id="photoCondition" class="ambient-condition">有驟雨</div>
         </div>
       </div>
-      <button id="backToPhotos" class="round-button light" type="button">▧</button>
-    </header>
 
-    <div id="forecast" class="forecast"></div>
+      <div class="ambient ambient-bus">
+        <div class="ambient-caption">下一班</div>
+        <div class="ambient-route-line">
+          <span id="photoRoute">934</span>
+          <strong id="photoEta">4 min</strong>
+        </div>
+      </div>
 
-    <main class="dash-grid">
-      <article class="panel glass">
-        <div class="panel-title"><span class="title-icon bus">▣</span><div><small>COMMUTE</small><h2>交通</h2></div></div>
-        <div class="transport-head"><span>路線</span><span>方向</span><span>下班車</span><span>再下一班</span></div>
-        <div id="transportList"></div>
-        <div id="busUpdated" class="updated">Bus updated 07:40</div>
-      </article>
+      <button id="photoSettings" class="floating-settings" type="button" aria-label="設定">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.12 2.12-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V20.3h-3v-.08a1.7 1.7 0 0 0-1.03-1.56 1.7 1.7 0 0 0-1.88.34l-.06.06-2.12-2.12.06-.06A1.7 1.7 0 0 0 7.02 15a1.7 1.7 0 0 0-1.56-1.03H5.4v-3h.06A1.7 1.7 0 0 0 7.02 9a1.7 1.7 0 0 0-.34-1.88l-.06-.06L8.74 4.94l.06.06a1.7 1.7 0 0 0 1.88.34A1.7 1.7 0 0 0 11.71 3.8v-.1h3v.1a1.7 1.7 0 0 0 1.03 1.54 1.7 1.7 0 0 0 1.88-.34l.06-.06 2.12 2.12-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.56 1.03h.08v3h-.08A1.7 1.7 0 0 0 19.4 15z"></path></svg>
+      </button>
+      <div id="photoTapHint" class="tap-hint">點一下查看出門資訊</div>
+    </section>
 
-      <div class="right-stack">
-        <article class="panel glass">
-          <div class="panel-title"><span class="title-icon calendar">□</span><div><small>TODAY</small><h2>今日行程</h2></div></div>
-          <div id="calendarList" class="calendar-list"></div>
-          <div id="calendarUpdated" class="updated">Calendar updated 07:40</div>
-        </article>
+    <section id="dashboardMode" class="mode dashboard-mode" aria-label="出門資訊">
+      <header class="dashboard-header">
+        <div class="dashboard-clock">
+          <div id="dashTime" class="dashboard-time">00:17</div>
+          <div id="dashDate" class="dashboard-date">Tue, 14 Jul</div>
+        </div>
 
-        <article class="panel glass dynamic-panel">
-          <div id="flightView">
-            <div class="panel-title"><span class="title-icon flight">✈</span><div><small>THIS WEEK</small><h2>航班</h2></div></div>
-            <div class="flight-main"><span id="flightPerson" class="person-pill blue">Marco</span><strong id="flightNo">CX500</strong><span id="flightRoute">HKG → NRT</span></div>
-            <div class="detail-grid">
-              <div><span class="small-label">起飛</span><div id="flightDeparture" class="big-value">15:10</div></div>
-              <div class="divider"></div>
-              <div><span class="small-label">建議出門</span><div id="flightLeave" class="big-value">12:15</div></div>
+        <div class="weather-summary ios-card">
+          <div id="dashWeatherIcon" class="weather-glyph large rain" aria-hidden="true"></div>
+          <div class="weather-copy">
+            <div class="weather-main-line">
+              <strong id="weatherCurrent">26°</strong>
+              <span id="weatherRange">H:28° L:24°</span>
+              <span id="weatherCondition">有驟雨</span>
+            </div>
+            <div id="weatherSuggestion" class="weather-suggestion">短袖｜薄外套｜帶遮</div>
+            <div id="weatherWarning" class="weather-warning">早上有驟雨，預留步行時間</div>
+          </div>
+        </div>
+
+        <button id="backToPhotos" class="header-photo-button" type="button" aria-label="返回電子相架">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"></rect><circle cx="9" cy="10" r="1.5"></circle><path d="M5.5 17l4.2-4.2 3.1 3.1 2.1-2.1 3.6 3.2"></path></svg>
+        </button>
+      </header>
+
+      <div id="forecast" class="forecast-strip" aria-label="天氣預報"></div>
+
+      <main class="dashboard-content">
+        <article class="ios-card card transport-card">
+          <div class="card-title-row">
+            <div class="app-icon app-icon-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6 17h12M7 17v2M17 17v2M7 5h10a2 2 0 0 1 2 2v8H5V7a2 2 0 0 1 2-2z"></path><path d="M5 10h14M8 7.5h8"></path><circle cx="8" cy="13" r="1"></circle><circle cx="16" cy="13" r="1"></circle></svg>
+            </div>
+            <div>
+              <div class="card-eyebrow">COMMUTE</div>
+              <h2>交通</h2>
             </div>
           </div>
-          <div id="departureView" class="hidden">
-            <div class="panel-title"><span class="title-icon departure">↗</span><div><small>LEAVE HOME</small><h2>出門提醒</h2></div></div>
-            <div class="small-label depart-label">建議出門</div>
-            <div id="departureTime" class="departure-time">08:25</div>
-            <div id="departureEvent" class="departure-event">09:30 Client meeting</div>
-            <div id="departureItems" class="departure-items"></div>
-            <div id="departureNote" class="departure-note">934 約 4 分鐘到站</div>
+
+          <div class="transport-table">
+            <div class="transport-header">
+              <span>路線</span><span>方向</span><span>下班車</span><span>再下一班</span>
+            </div>
+            <div id="transportList" class="transport-list"></div>
           </div>
+          <div id="busUpdated" class="card-status">Bus updated 00:14</div>
         </article>
-      </div>
-    </main>
 
-    <footer><span>Apple StandBy for Hong Kong</span><span id="dashUpdated">Updated 07:40</span></footer>
-  </section>
+        <div class="right-column">
+          <article class="ios-card card calendar-card">
+            <div class="card-title-row compact-title">
+              <div class="app-icon app-icon-purple" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"></rect><path d="M8 3v4M16 3v4M4 9h16"></path></svg>
+              </div>
+              <div>
+                <div class="card-eyebrow">TODAY</div>
+                <h2>今日行程</h2>
+              </div>
+            </div>
+            <div id="calendarList" class="calendar-list"></div>
+            <div id="calendarUpdated" class="card-status">Calendar updated 00:14</div>
+          </article>
 
-  <section id="nightMode" class="mode night-mode">
-    <div id="nightTime" class="night-time">01:28</div>
-    <div id="nightDate" class="night-date">Wednesday</div>
-    <button id="nightSettings" class="round-button night-button" type="button">⚙</button>
-  </section>
+          <article id="dynamicCard" class="ios-card card dynamic-card">
+            <div id="flightView" class="dynamic-view">
+              <div class="card-title-row compact-title">
+                <div class="app-icon app-icon-orange" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M3 11.5l7.2.8 5.5-7.1a1.8 1.8 0 0 1 2.7-.2 1.8 1.8 0 0 1 .2 2.4l-4.8 6 4.8 1.7-1.4 1.6-5.8-.7-3.4 4H6.2l2.2-4.8-4.4-1.8z"></path></svg>
+                </div>
+                <div>
+                  <div class="card-eyebrow">THIS WEEK</div>
+                  <h2>航班</h2>
+                </div>
+              </div>
+              <div class="flight-line">
+                <span id="flightPerson" class="person-tag tag-blue">Marco</span>
+                <strong id="flightNo">CX500</strong>
+                <span id="flightRoute">HKG → NRT</span>
+              </div>
+              <div class="flight-details">
+                <div><span>起飛</span><strong id="flightDeparture">15:10</strong></div>
+                <div class="vertical-rule"></div>
+                <div><span>建議出門</span><strong id="flightLeave">12:15</strong></div>
+              </div>
+            </div>
 
-  <div id="settingsSheet" class="settings-sheet">
-    <div class="settings-backdrop" data-close></div>
-    <div class="settings-card">
-      <div class="handle"></div>
-      <div class="settings-header"><div><small>LOCAL SETTINGS</small><h2>StandBy 設定</h2></div><button id="closeSettings">×</button></div>
-
-      <section class="setting-section">
-        <h3>電子相架</h3>
-        <p>從 Photos 入面打開「門口相架」album，再選擇要輪播嘅相。相片只會儲存在呢部 iPad。</p>
-        <label class="primary">選擇相片<input id="photoInput" type="file" accept="image/*" multiple hidden></label>
-        <button id="clearPhotos" class="secondary">清除相片</button>
-        <div id="photoCount" class="note">尚未匯入相片</div>
-      </section>
-
-      <section class="setting-section">
-        <h3>模式時間</h3>
-        <div class="time-grid">
-          <label><span>平日 Dashboard 開始</span><input id="dashboardStart" type="time" value="06:30"></label>
-          <label><span>平日 Dashboard 結束</span><input id="dashboardEnd" type="time" value="09:30"></label>
-          <label><span>夜間模式開始</span><input id="nightStart" type="time" value="23:30"></label>
-          <label><span>夜間模式結束</span><input id="nightEnd" type="time" value="06:00"></label>
+            <div id="departureView" class="dynamic-view hidden">
+              <div class="card-title-row compact-title">
+                <div class="app-icon app-icon-green" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M5 17L17 5M9 5h8v8"></path></svg>
+                </div>
+                <div><div class="card-eyebrow">LEAVE HOME</div><h2>出門提醒</h2></div>
+              </div>
+              <div class="departure-layout">
+                <div>
+                  <span class="departure-label">建議出門</span>
+                  <strong id="departureTime" class="departure-time">08:25</strong>
+                  <div id="departureEvent" class="departure-event">09:30 Client meeting</div>
+                </div>
+                <div id="departureItems" class="departure-items"></div>
+              </div>
+              <div id="departureNote" class="departure-note">934 約 4 分鐘到站</div>
+            </div>
+          </article>
         </div>
-      </section>
+      </main>
 
-      <section class="setting-section">
-        <h3>手動模式</h3>
-        <div class="mode-buttons">
-          <button data-mode="photo">電子相架</button>
-          <button data-mode="dashboard">Dashboard</button>
-          <button data-mode="night">夜間</button>
-          <button id="autoMode">回復自動</button>
+      <footer class="dashboard-footer">
+        <span>StandBy Hong Kong</span>
+        <span id="dashUpdated">Updated 00:14</span>
+      </footer>
+
+      <button id="dashboardSettings" class="floating-settings dashboard-settings" type="button" aria-label="設定">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.12 2.12-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V20.3h-3v-.08a1.7 1.7 0 0 0-1.03-1.56 1.7 1.7 0 0 0-1.88.34l-.06.06-2.12-2.12.06-.06A1.7 1.7 0 0 0 7.02 15a1.7 1.7 0 0 0-1.56-1.03H5.4v-3h.06A1.7 1.7 0 0 0 7.02 9a1.7 1.7 0 0 0-.34-1.88l-.06-.06L8.74 4.94l.06.06a1.7 1.7 0 0 0 1.88.34A1.7 1.7 0 0 0 11.71 3.8v-.1h3v.1a1.7 1.7 0 0 0 1.03 1.54 1.7 1.7 0 0 0 1.88-.34l.06-.06 2.12 2.12-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.56 1.03h.08v3h-.08A1.7 1.7 0 0 0 19.4 15z"></path></svg>
+      </button>
+    </section>
+
+    <section id="nightMode" class="mode night-mode" aria-label="夜間模式">
+      <div id="nightTime" class="night-time">00:17</div>
+      <div id="nightDate" class="night-date">Tuesday</div>
+      <button id="nightSettings" class="floating-settings night-settings" type="button" aria-label="設定">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.12 2.12-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V20.3h-3v-.08a1.7 1.7 0 0 0-1.03-1.56 1.7 1.7 0 0 0-1.88.34l-.06.06-2.12-2.12.06-.06A1.7 1.7 0 0 0 7.02 15a1.7 1.7 0 0 0-1.56-1.03H5.4v-3h.06A1.7 1.7 0 0 0 7.02 9a1.7 1.7 0 0 0-.34-1.88l-.06-.06L8.74 4.94l.06.06a1.7 1.7 0 0 0 1.88.34A1.7 1.7 0 0 0 11.71 3.8v-.1h3v.1a1.7 1.7 0 0 0 1.03 1.54 1.7 1.7 0 0 0 1.88-.34l.06-.06 2.12 2.12-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.56 1.03h.08v3h-.08A1.7 1.7 0 0 0 19.4 15z"></path></svg>
+      </button>
+    </section>
+
+    <div id="settingsSheet" class="settings-sheet" aria-hidden="true">
+      <button class="settings-backdrop" data-close-settings aria-label="關閉設定"></button>
+      <section class="settings-panel" role="dialog" aria-modal="true" aria-label="StandBy 設定">
+        <div class="sheet-handle"></div>
+        <header class="settings-header">
+          <button id="closeSettings" class="settings-cancel" type="button">取消</button>
+          <h2>設定</h2>
+          <button id="saveSettings" class="settings-save" type="button">完成</button>
+        </header>
+
+        <div class="settings-scroll">
+          <section class="settings-group">
+            <div class="group-label">電子相架</div>
+            <div class="settings-list">
+              <button id="choosePhotosSettings" class="settings-row action-row" type="button">
+                <span class="row-leading app-icon app-icon-blue mini-icon"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"></rect><circle cx="9" cy="10" r="1.5"></circle><path d="M5.5 17l4.2-4.2 3.1 3.1 2.1-2.1 3.6 3.2"></path></svg></span>
+                <span class="row-copy"><strong>加入相片</strong><small id="photoCount">尚未加入相片</small></span>
+                <span class="chevron">›</span>
+              </button>
+              <button id="clearPhotos" class="settings-row destructive-row" type="button">
+                <span>清除已加入相片</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="settings-group">
+            <div class="group-label">自動模式</div>
+            <div class="settings-list time-list">
+              <label class="settings-row"><span>Dashboard 開始</span><input id="dashboardStart" type="time" value="06:30"></label>
+              <label class="settings-row"><span>Dashboard 結束</span><input id="dashboardEnd" type="time" value="09:30"></label>
+              <label class="settings-row"><span>夜間模式開始</span><input id="nightStart" type="time" value="23:30"></label>
+              <label class="settings-row"><span>夜間模式結束</span><input id="nightEnd" type="time" value="06:00"></label>
+            </div>
+          </section>
+
+          <section class="settings-group">
+            <div class="group-label">立即顯示</div>
+            <div class="mode-segment" role="group" aria-label="立即顯示模式">
+              <button data-mode="photo" type="button">相架</button>
+              <button data-mode="dashboard" type="button">資訊</button>
+              <button data-mode="night" type="button">夜間</button>
+              <button id="autoMode" type="button">自動</button>
+            </div>
+          </section>
+
+          <section class="settings-group">
+            <div class="group-label">Calendar Bridge</div>
+            <div class="settings-list">
+              <label class="endpoint-row">
+                <span>Worker URL</span>
+                <input id="calendarEndpoint" type="url" inputmode="url" placeholder="https://example.workers.dev">
+              </label>
+            </div>
+            <p class="group-footnote">設定只會儲存在呢部 iPad。</p>
+          </section>
         </div>
-      </section>
-
-      <section class="setting-section">
-        <h3>Calendar Bridge</h3>
-        <p>完成 Cloudflare Worker 後，將網址貼喺呢度。設定只會儲存在呢部 iPad。</p>
-        <input id="calendarEndpoint" class="url-input" type="url" placeholder="https://your-worker.workers.dev">
-        <button id="saveSettings" class="primary full">儲存設定</button>
       </section>
     </div>
+
+    <input id="photoInput" class="visually-hidden-input" type="file" accept="image/*,.heic,.heif" multiple>
+
+    <div id="importOverlay" class="import-overlay" aria-live="polite" aria-hidden="true">
+      <div class="import-card">
+        <div class="spinner"></div>
+        <strong id="importTitle">正在加入相片</strong>
+        <span id="importProgress">準備中…</span>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </div>
-</div>
-<script src="app.js"></script>
+  <script src="app.js?v=4.0.0"></script>
 </body>
 </html>

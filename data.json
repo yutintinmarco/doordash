@@ -1,7 +1,5 @@
 {
-  "meta": {
-    "updated": "07:40"
-  },
+  "meta": { "updated": "00:14", "language": "zh-HK" },
   "weather": {
     "current": "26°",
     "high": "28°",
@@ -11,110 +9,23 @@
     "warning": "早上有驟雨，預留步行時間",
     "icon": "rain",
     "forecast": [
-      {
-        "day": "今日",
-        "icon": "rain",
-        "high": "28°",
-        "low": "24°"
-      },
-      {
-        "day": "星期日",
-        "icon": "cloud",
-        "high": "29°",
-        "low": "25°"
-      },
-      {
-        "day": "星期一",
-        "icon": "sun",
-        "high": "31°",
-        "low": "26°"
-      },
-      {
-        "day": "星期二",
-        "icon": "storm",
-        "high": "29°",
-        "low": "25°"
-      }
+      { "day": "今日", "icon": "rain", "high": "28°", "low": "24°" },
+      { "day": "星期日", "icon": "cloud", "high": "29°", "low": "25°" },
+      { "day": "星期一", "icon": "sun", "high": "31°", "low": "26°" },
+      { "day": "星期二", "icon": "storm", "high": "29°", "low": "25°" }
     ]
   },
   "transport": [
-    {
-      "operator": "九巴",
-      "route": "934",
-      "from": "灣景花園總站",
-      "to": "菲林明道",
-      "eta": [
-        "4 min",
-        "13 min"
-      ]
-    },
-    {
-      "operator": "九巴",
-      "route": "34M",
-      "from": "灣景花園總站",
-      "to": "荃灣站",
-      "eta": [
-        "6 min",
-        "15 min"
-      ]
-    },
-    {
-      "operator": "九巴",
-      "route": "234X",
-      "from": "灣景花園總站",
-      "to": "尖沙咀東",
-      "eta": [
-        "9 min",
-        "18 min"
-      ]
-    },
-    {
-      "operator": "城巴",
-      "route": "930X",
-      "from": "荃灣愉景新城總站",
-      "to": "銅鑼灣",
-      "eta": [
-        "11 min",
-        "23 min"
-      ]
-    }
+    { "operator": "九巴", "route": "934", "from": "灣景花園總站", "to": "菲林明道", "eta": ["4 min", "13 min"] },
+    { "operator": "九巴", "route": "34M", "from": "灣景花園總站", "to": "荃灣站", "eta": ["6 min", "15 min"] },
+    { "operator": "九巴", "route": "234X", "from": "灣景花園總站", "to": "尖沙咀東", "eta": ["9 min", "18 min"] },
+    { "operator": "城巴", "route": "930X", "from": "荃灣愉景新城總站", "to": "銅鑼灣", "eta": ["11 min", "23 min"] }
   ],
   "calendar": [
-    {
-      "time": "09:30",
-      "title": "Client meeting",
-      "person": "Marco",
-      "color": "blue"
-    },
-    {
-      "time": "13:00",
-      "title": "Lunch",
-      "person": "家庭",
-      "color": "orange"
-    },
-    {
-      "time": "18:30",
-      "title": "Dinner",
-      "person": "家庭",
-      "color": "purple"
-    }
+    { "time": "09:30", "title": "Client meeting", "person": "Marco", "color": "blue" },
+    { "time": "13:00", "title": "Lunch", "person": "家庭", "color": "orange" },
+    { "time": "18:30", "title": "Dinner", "person": "家庭", "color": "purple" }
   ],
-  "flight": {
-    "enabled": true,
-    "person": "Marco",
-    "flightNo": "CX500",
-    "route": "HKG → NRT",
-    "departure": "15:10",
-    "leaveHome": "12:15"
-  },
-  "departure": {
-    "leaveBy": "08:25",
-    "nextEvent": "09:30 Client meeting",
-    "take": [
-      "雨傘",
-      "薄外套",
-      "文件"
-    ],
-    "note": "934 約 4 分鐘到站"
-  }
+  "flight": { "enabled": true, "person": "Marco", "flightNo": "CX500", "route": "HKG → NRT", "departure": "15:10", "leaveHome": "12:15" },
+  "departure": { "enabled": true, "leaveBy": "08:25", "nextEvent": "09:30 Client meeting", "take": ["雨傘", "薄外套", "文件"], "note": "934 約 4 分鐘到站" }
 }

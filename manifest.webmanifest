@@ -1,0 +1,14 @@
+{
+  "name": "StandBy Hong Kong",
+  "short_name": "StandBy HK",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0b0d12",
+  "theme_color": "#0b0d12",
+  "icons": [
+    { "src": "assets/app-icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "assets/app-icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
