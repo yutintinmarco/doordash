@@ -37,3 +37,14 @@ assets/
 第一次只選一張普通 iPhone 相片測試。
 成功後再加入整批相片。
 畫面會顯示「正在加入相片」進度，完成後會顯示加入張數。
+
+
+## v4.1 (2027-01-01)
+
+正式入口：https://yutintinmarco.github.io/doordash/
+
+原有 v4 UI、IndexedDB 及 localStorage key 保留。天氣直接讀香港天文台公開 API；四條巴士路線從九巴/城巴公開 API 查核上車總站及方向，再每分鐘取得 ETA。無資料或失敗時顯示未能更新，不顯示預設資料。日曆需用戶在本機輸入私人 HTTPS Calendar Bridge（JSON: events array with time/title/person/color, optional flight with enabled/flightNo/route/person/departure/leaveHome）。請勿公開私人日曆連結、憑證、活動或航班資料；GitHub Pages 不可直接存取 iPad 系統 Calendar。相片在本機 IndexedDB。舊 Safari 相容性改善並非實機測試；HEIC 無法解碼時改用 JPEG/PNG。
+
+QR Code: [qr.svg](qr.svg)
+
+Local regression tests: `node tests/smoke.cjs` (mock API responses; not a live-data or iPad-device test).

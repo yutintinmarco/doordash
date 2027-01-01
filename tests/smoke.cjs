@@ -1,0 +1,37 @@
+const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
+const nodes=new Map(); function $(id){if(!nodes.has(id))nodes.set(id,{id,textContent:'',className:'',classList:{add(){},remove(){},toggle(){},contains(){return false}},style:{},appendChild(){},innerHTML:'',dataset:{}});return nodes.get(id)}
+const document={getElementById:$,createElement:()=>({className:'',innerHTML:'',textContent:'',appendChild(){}}),querySelectorAll:()=>[]};
+let mode='success',settings={};
+const date=new Date().toISOString(),eta=new Date(Date.now()+240000).toISOString();
+const testData=JSON.parse(fs.readFileSync('data.json'));
+const fetch=async url=>{let result;if(mode==='failure')throw Error('network failure');
+if(url.includes('rhrread'))result={temperature:{data:[{place:'荃灣城門谷',value:18}]},updateTime:date,icon:[61]};
+else if(url.includes('fnd'))result={weatherForecast:[{week:'星期六',ForecastIcon:60,forecastMaxtemp:{value:20},forecastMintemp:{value:14}}]};
+else if(url.includes('warnsum'))result={};
+else if(url.includes('route-stop'))result={data:url.includes('outbound')?[{seq:1,stop:url.includes('930X')?'ctb':'kmb'}]:[{seq:1,stop:'wrong'}]};
+else if(url.includes('/stop/'))result={data:{name_tc:url.endsWith('ctb')?'荃灣 (愉景新城)':url.endsWith('kmb')?'灣景花園總站':'其他地方'}};
+else if(url.includes('/eta/'))result={generated_timestamp:date,data:[{dir:'I',seq:1,eta:new Date(Date.now()+60000).toISOString()},{dir:'O',seq:1,eta:eta}]};
+else if(url.includes('bridge.example'))result={events:[{title:'TEST ONLY',time:'09:00'}],flight:{enabled:true,flightNo:'TEST001'}};
+else throw Error(url);
+return {ok:true,json:async()=>result}};
+const ctx=vm.createContext({document,console,Date,fetch,setTimeout,clearTimeout,localStorage:{getItem:()=>JSON.stringify(settings),setItem(){}},AbortController});
+vm.runInContext(fs.readFileSync('app.js','utf8').replace(/\ninit\(\);\s*$/,''),ctx);
+(async()=>{
+vm.runInContext('state.data='+JSON.stringify(testData),ctx);
+await vm.runInContext('refreshWeather()',ctx);
+assert.equal($('weatherCurrent').textContent,'18°');
+assert.match($('weatherSuggestion').textContent,/帶遮/);
+await vm.runInContext('refreshBus()',ctx);
+assert.equal(vm.runInContext('state.data.transport.filter(x=>x.live).length',ctx),4);
+assert.equal(vm.runInContext('state.data.transport[0].eta[0]',ctx),'4 min');
+settings={calendarEndpoint:'https://bridge.example'};await vm.runInContext('refreshCalendar()',ctx);
+assert.equal(vm.runInContext('state.data.calendar.length',ctx),1);
+assert.equal(vm.runInContext('state.data.flight.enabled',ctx),true);
+settings={};await vm.runInContext('refreshCalendar()',ctx);
+assert.equal(vm.runInContext('state.data.calendar.length',ctx),0);
+assert.equal(vm.runInContext('state.data.flight.enabled',ctx),false);
+mode='failure';await vm.runInContext('refreshWeather()',ctx);await vm.runInContext('refreshBus()',ctx);
+assert.equal($('weatherCurrent').textContent,'—');assert.equal(vm.runInContext('state.data.transport[0].eta[0]',ctx),'未能更新');
+assert.equal(vm.runInContext('isWithin(30,"23:30","06:00")',ctx),true);
+console.log('PASS: weather/live fallback; 4 ETA rows from validated outbound stop; direction filter; calendar/flight reset; overnight schedule');
+})().catch(e=>{console.error(e);process.exitCode=1});

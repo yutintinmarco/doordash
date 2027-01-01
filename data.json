@@ -1,31 +1,60 @@
 {
-  "meta": { "updated": "00:14", "language": "zh-HK" },
+  "meta": {
+    "language": "zh-HK"
+  },
   "weather": {
-    "current": "26°",
-    "high": "28°",
-    "low": "24°",
-    "condition": "有驟雨",
-    "suggestion": "短袖｜薄外套｜帶遮",
-    "warning": "早上有驟雨，預留步行時間",
-    "icon": "rain",
-    "forecast": [
-      { "day": "今日", "icon": "rain", "high": "28°", "low": "24°" },
-      { "day": "星期日", "icon": "cloud", "high": "29°", "low": "25°" },
-      { "day": "星期一", "icon": "sun", "high": "31°", "low": "26°" },
-      { "day": "星期二", "icon": "storm", "high": "29°", "low": "25°" }
-    ]
+    "current": "—",
+    "high": "—",
+    "low": "—",
+    "range": "",
+    "condition": "正在載入天氣",
+    "suggestion": "—",
+    "warning": "香港天文台資料載入中",
+    "icon": "cloud",
+    "forecast": []
   },
   "transport": [
-    { "operator": "九巴", "route": "934", "from": "灣景花園總站", "to": "菲林明道", "eta": ["4 min", "13 min"] },
-    { "operator": "九巴", "route": "34M", "from": "灣景花園總站", "to": "荃灣站", "eta": ["6 min", "15 min"] },
-    { "operator": "九巴", "route": "234X", "from": "灣景花園總站", "to": "尖沙咀東", "eta": ["9 min", "18 min"] },
-    { "operator": "城巴", "route": "930X", "from": "荃灣愉景新城總站", "to": "銅鑼灣", "eta": ["11 min", "23 min"] }
+    {
+      "route": "934",
+      "to": "菲林明道",
+      "from": "灣景花園總站",
+      "eta": [
+        "載入中"
+      ]
+    },
+    {
+      "route": "34M",
+      "to": "荃灣站",
+      "from": "灣景花園總站",
+      "eta": [
+        "載入中"
+      ]
+    },
+    {
+      "route": "234X",
+      "to": "尖沙咀東",
+      "from": "灣景花園總站",
+      "eta": [
+        "載入中"
+      ]
+    },
+    {
+      "route": "930X",
+      "to": "銅鑼灣",
+      "from": "荃灣愉景新城總站",
+      "eta": [
+        "載入中"
+      ]
+    }
   ],
-  "calendar": [
-    { "time": "09:30", "title": "Client meeting", "person": "Marco", "color": "blue" },
-    { "time": "13:00", "title": "Lunch", "person": "家庭", "color": "orange" },
-    { "time": "18:30", "title": "Dinner", "person": "家庭", "color": "purple" }
-  ],
-  "flight": { "enabled": true, "person": "Marco", "flightNo": "CX500", "route": "HKG → NRT", "departure": "15:10", "leaveHome": "12:15" },
-  "departure": { "enabled": true, "leaveBy": "08:25", "nextEvent": "09:30 Client meeting", "take": ["雨傘", "薄外套", "文件"], "note": "934 約 4 分鐘到站" }
+  "calendar": [],
+  "flight": {
+    "enabled": false
+  },
+  "departure": {
+    "leaveBy": "—",
+    "nextEvent": "",
+    "note": "未有出門時間資料",
+    "take": []
+  }
 }
