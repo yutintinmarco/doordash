@@ -48,3 +48,7 @@ assets/
 QR Code: [qr.svg](qr.svg)
 
 Local regression tests: `node tests/smoke.cjs` (mock API responses; not a live-data or iPad-device test).
+
+## v4.1.1
+
+固定香港時區（HKT），避免旅行或裝置時區改變影響顯示及自動模式；改善時鐘日期與天氣預報卡的間距。

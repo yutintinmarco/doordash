@@ -33,5 +33,7 @@ assert.equal(vm.runInContext('state.data.flight.enabled',ctx),false);
 mode='failure';await vm.runInContext('refreshWeather()',ctx);await vm.runInContext('refreshBus()',ctx);
 assert.equal($('weatherCurrent').textContent,'—');assert.equal(vm.runInContext('state.data.transport[0].eta[0]',ctx),'未能更新');
 assert.equal(vm.runInContext('isWithin(30,"23:30","06:00")',ctx),true);
+assert.equal(vm.runInContext('formatTime(new Date("2027-01-01T14:36:00Z"))',ctx),'22:36');
+assert.match(vm.runInContext('formatDate(new Date("2027-01-01T17:00:00Z"))',ctx),/Sat 2 Jan/);
 console.log('PASS: weather/live fallback; 4 ETA rows from validated outbound stop; direction filter; calendar/flight reset; overnight schedule');
 })().catch(e=>{console.error(e);process.exitCode=1});

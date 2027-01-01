@@ -42,21 +42,24 @@ function writeSettings(settings) {
   try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); return true; } catch (error) { return false; }
 }
 
+const HK_WEEK = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const HK_MONTH = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function hongKongDate(date = new Date()) { return new Date(date.getTime()+8*3600000); }
+function twoDigits(n) { return ("0"+n).slice(-2); }
 function formatTime(date = new Date()) {
-  return date.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false });
+  const hk=hongKongDate(date);
+  return twoDigits(hk.getUTCHours())+":"+twoDigits(hk.getUTCMinutes());
 }
-
 function formatDate(date = new Date()) {
-  return date.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+  const hk=hongKongDate(date);
+  return HK_WEEK[hk.getUTCDay()].slice(0,3)+" "+hk.getUTCDate()+" "+HK_MONTH[hk.getUTCMonth()]+" · HKT";
 }
-
 function updateClocks() {
-  const now = new Date();
-  const time = formatTime(now);
-  const date = formatDate(now);
-  ["photoTime", "dashTime", "nightTime"].forEach(id => $(id).textContent = time);
-  ["photoDate", "dashDate"].forEach(id => $(id).textContent = date);
-  $("nightDate").textContent = now.toLocaleDateString("en-GB", { weekday: "long" });
+  const now=new Date();
+  const time=formatTime(now), date=formatDate(now);
+  ["photoTime","dashTime","nightTime"].forEach(id=>$(id).textContent=time);
+  ["photoDate","dashDate"].forEach(id=>$(id).textContent=date);
+  $("nightDate").textContent=HK_WEEK[hongKongDate(now).getUTCDay()]+" · HKT";
 }
 
 function toMinutes(value) {
@@ -73,10 +76,10 @@ function isWithin(minutes, startText, endText) {
 function scheduledMode() {
   if (state.manualMode) return state.manualMode;
   const settings = readSettings();
-  const now = new Date();
-  const minutes = now.getHours() * 60 + now.getMinutes();
+  const now = hongKongDate();
+  const minutes = now.getUTCHours() * 60 + now.getUTCMinutes();
   if (isWithin(minutes, settings.nightStart, settings.nightEnd)) return "night";
-  const isWeekday = now.getDay() >= 1 && now.getDay() <= 5;
+  const isWeekday = now.getUTCDay() >= 1 && now.getUTCDay() <= 5;
   if (isWeekday && isWithin(minutes, settings.dashboardStart, settings.dashboardEnd)) return "dashboard";
   return "photo";
 }
@@ -124,7 +127,7 @@ function renderAll() {
   renderCalendar();
   renderDynamicCard();
   renderPhotoAmbient();
-  $("dashUpdated").textContent = "v4.1 · 香港官方公開資料";
+  $("dashUpdated").textContent = "v4.1.1 · 香港官方公開資料";
 }
 
 function renderWeather() {
@@ -533,7 +536,7 @@ async function refreshWeather() {
     const code = (current.icon || [])[0];
     const icon = weatherIcon(code);
     const clothes = temp.value < 13 ? "厚外套" : temp.value < 20 ? "長袖｜外套" : temp.value < 25 ? "薄外套" : "短袖";
-    const alertText = warning ? Object.keys(warning).map(k => warning[k] && warning[k].name).filter(Boolean).join("、") : "警告資料未能更新";
+    const alertText = warning ? Object.keys(warning).map(k => warning[k] && warning[k].actionCode !== "CANCEL" && warning[k].name).filter(Boolean).join("、") : "警告資料未能更新";
     state.data.weather = {
       current:temp.value+"°", range:days[0] && days[0].forecastDate === new Date(Date.now()+8*3600000).toISOString().slice(0,10).replace(/-/g,"") ? "H:"+days[0].forecastMaxtemp.value+"° L:"+days[0].forecastMintemp.value+"°" : "", high:"—", low:"—", condition:weatherLabel(code), icon:icon,
       suggestion:clothes+((icon==="rain"||icon==="storm"||days.some(d => /雨/.test(d.forecastWeather || "")))?"｜帶遮":""),
